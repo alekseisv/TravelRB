@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путешествие по Беларуси</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Educational notice */
+        .educational-notice {
+            background-color: #ffd966;
+            color: #333;
+            text-align: center;
+            padding: 10px;
+            font-weight: 500;
+            border-bottom: 2px solid #2a7221;
+        }
+
+            .educational-notice i {
+                margin-right: 8px;
+                color: #2a7221;
+            }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/28/3e/7d/trinity-suburb.jpg?w=1200&h=-1&s=1');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+            header h1 {
+                font-size: 3.5rem;
+                margin-bottom: 20px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+            header p {
+                font-size: 1.2rem;
+                max-width: 700px;
+                margin: 0 auto 30px;
+            }
+
+        .btn {
+            display: inline-block;
+            background-color: #2a7221;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #2a7221;
+        }
+
+            .btn:hover {
+                background-color: transparent;
+                color: #2a7221;
+            }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2a7221;
+            font-size: 2.5rem;
+        }
+
+        /* Attractions */
+        .attractions {
+            background-color: #fff;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .attraction-card:hover {
+                transform: translateY(-10px);
+            }
+
+        .attraction-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .attraction-content {
+            padding: 20px;
+        }
+
+            .attraction-content h3 {
+                margin-bottom: 10px;
+                color: #2a7221;
+            }
+
+        /* Map */
+        .map-section {
+            background-color: #f9f9f9;
+        }
+
+        .map-container {
+            height: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+            .map-container iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        /* Facts with images */
+        .facts {
+            background-color: #fff;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .fact-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .fact-card:hover {
+                transform: translateY(-10px);
+            }
+
+        .fact-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .fact-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+            .fact-content h3 {
+                margin-bottom: 10px;
+                color: #2a7221;
+            }
+
+            .fact-content i {
+                font-size: 2rem;
+                color: #2a7221;
+                margin-bottom: 15px;
+            }
+
+        /* Footer */
+        footer {
+            background-color: #2a7221;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+            .footer-column h3 {
+                margin-bottom: 20px;
+                font-size: 1.3rem;
+            }
+
+            .footer-column ul {
+                list-style: none;
+            }
+
+                .footer-column ul li {
+                    margin-bottom: 10px;
+                }
+
+                    .footer-column ul li a {
+                        color: #ddd;
+                        text-decoration: none;
+                        transition: color 0.3s ease;
+                    }
+
+                        .footer-column ul li a:hover {
+                            color: white;
+                        }
+
+        .footer-note {
+            text-align: center;
+            padding: 20px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+            .footer-note p {
+                margin-bottom: 5px;
+            }
+
+            .footer-note i {
+                margin: 0 5px;
+            }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Educational notice -->
+    <div class="educational-notice">
+        <i class="fas fa-graduation-cap"></i> Сайт создан в образовательных целях. Все изображения и информация используются для демонстрации.
+    </div>
+
+    <!-- Header with Minsk photo -->
+    <header>
+        <div class="container">
+            <h1>Путешествие по Беларуси</h1>
+            <p>Откройте для себя удивительную страну с древними замками, чистыми озерами, густыми лесами и богатой культурой. Беларусь ждет вас!</p>
+            <a href="#attractions" class="btn">Начать путешествие</a>
+        </div>
+    </header>
+
+    <!-- Main Attractions -->
+    <section id="attractions" class="attractions">
+        <div class="container">
+            <h2 class="section-title">Главные достопримечательности</h2>
+            <div class="attractions-grid">
+                <!-- Mir Castle -->
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1590334284665-f5c6c50c2c2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="attraction-content">
+                        <h3>Мирский замок</h3>
+                        <p>Архитектурный памятник XVI века, включенный в список Всемирного наследия ЮНЕСКО. Величественный замковый комплекс в готическом стиле с богатой историей.</p>
+                    </div>
+                </div>
+
+                <!-- Belovezhskaya Pushcha -->
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1592409065737-2535c0463b7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="attraction-content">
+                        <h3>Беловежская пуща</h3>
+                        <p>Один из крупнейших реликтовых лесов Европы, включенный в список Всемирного наследия ЮНЕСКО. Здесь обитают зубры и множество редких видов животных.</p>
+                    </div>
+                </div>
+
+                <!-- Brest Fortress -->
+                <div class="attraction-card">
+                    <div class="attraction-img" style="background-image: url('https://images.unsplash.com/photo-1589653511386-37e52d15c4c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="attraction-content">
+                        <h3>Брестская крепость</h3>
+                        <p>Мемориальный комплекс, созданный в память о героической обороне Брестской крепости в 1941 году. Символ мужества и стойкости защитников.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts with images -->
+    <section class="facts">
+        <div class="container">
+            <h2 class="section-title">Природа и география Беларуси</h2>
+            <div class="facts-grid">
+                <!-- Forests -->
+                <div class="fact-card">
+                    <div class="fact-img" style="background-image: url('https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="fact-content">
+                        <i class="fas fa-forest"></i>
+                        <h3>Леса</h3>
+                        <p>Более 40% территории Беларуси покрыто лесами. Это один из самых высоких показателей в Европе. Самые крупные лесные массивы — Беловежская пуща, Налибокская пуща и Березинский заповедник.</p>
+                    </div>
+                </div>
+
+                <!-- Lakes -->
+                <div class="fact-card">
+                    <div class="fact-img" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="fact-content">
+                        <i class="fas fa-water"></i>
+                        <h3>Озера</h3>
+                        <p>В стране более 11 000 озер и 20 000 рек. Самое глубокое озеро — Долгое (53,7 м), самое большое — Нарочь (79,6 км²). Голубые озера — жемчужина белорусской природы.</p>
+                    </div>
+                </div>
+
+                <!-- Castles -->
+                <div class="fact-card">
+                    <div class="fact-img" style="background-image: url('https://images.unsplash.com/photo-1590334284665-f5c6c50c2c2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="fact-content">
+                        <i class="fas fa-landmark"></i>
+                        <h3>Замки</h3>
+                        <p>Сохранилось более 100 замков и дворцов разных эпох. Два замка включены в список ЮНЕСКО: Мирский и Несвижский. Каждый замок хранит легенды и тайны веков.</p>
+                    </div>
+                </div>
+
+                <!-- Geography -->
+                <div class="fact-card">
+                    <div class="fact-img" style="background-image: url('https://images.unsplash.com/photo-1524666041070-9d87656c25bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');"></div>
+                    <div class="fact-content">
+                        <i class="fas fa-globe-europe"></i>
+                        <h3>География</h3>
+                        <p>Беларусь находится в центре Европы, граничит с 5 странами: Польшей, Литвой, Латвией, Россией и Украиной. Географический центр Европы находится под Полоцком.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Карта Беларуси</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2426280.070001977!2d23.17990044013046!3d53.7098077626576!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46da2584e2ad5881%3A0xa1b92c028fa0ab3!2sBelarus!5e0!3m2!1sen!2s!4v1699950000000!5m2!1sen!2s"
+                        allowfullscreen=""
+                        loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>О Беларуси</h3>
+                    <ul>
+                        <li><a href="#">Культура и традиции</a></li>
+                        <li><a href="#">История</a></li>
+                        <li><a href="#">Природа</a></li>
+                        <li><a href="#">Национальная кухня</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Туристу</h3>
+                    <ul>
+                        <li><a href="#">Популярные маршруты</a></li>
+                        <li><a href="#">Где остановиться</a></li>
+                        <li><a href="#">Транспорт</a></li>
+                        <li><a href="#">События и фестивали</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +375 (17) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@belarustravel.by</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Минск, пр-т Победителей, 19</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <p><i class="fas fa-info-circle"></i> Данный сайт создан в образовательных целях</p>
+                <p>Все фотографии и информация используются исключительно для демонстрации возможностей веб-разработки</p>
+                <p>&copy; 2024 Учебный проект "Путешествие по Беларуси"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations
+        document.querySelectorAll('.attraction-card, .fact-card').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+
+        // Stagger animation
+        document.querySelectorAll('.fact-card').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
